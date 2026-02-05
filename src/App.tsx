@@ -1,5 +1,5 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
-import { AnalysisInput, AnalysisOutput, TemplateType } from './types';
+import type { AnalysisInput, AnalysisOutput, TemplateType } from './types';
 import { analyzeQA } from './services/geminiService';
 import * as XLSX from 'xlsx';
 import JSZip from 'jszip';
@@ -75,7 +75,7 @@ const App: React.FC = () => {
   }, [input]);
 
   const handleInputChange = (field: keyof AnalysisInput, value: any) => {
-    setInput(prev => ({ ...prev, [field]: value }));
+    setInput((prev: AnalysisInput) => ({ ...prev, [field]: value }));
   };
 
   const processFile = async (file: File) => {
